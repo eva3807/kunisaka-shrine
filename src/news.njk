@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /news/
+title: お知らせ
+en: News
+description: 鳥取県北栄町・國坂神社からのお知らせ一覧。
+---
+{%- set news = oshirase.items | recent %}
+{% include "page-hero.njk" %}
+<section class="section">
+  <div class="narrow">
+    {%- if news.length == 0 %}<p class="empty-note">現在お知らせはありません。</p>{% else %}
+    <ul class="news">
+      {%- for item in news %}
+      <li class="news-row">
+        <span class="news-date">{{ item.date | date_ja }}</span>
+        <div>
+          <p class="news-title">{% if item.important %}<span class="badge">重要</span>{% endif %}{{ item.title }}</p>
+          <p class="news-body">{{ item.body }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</section>

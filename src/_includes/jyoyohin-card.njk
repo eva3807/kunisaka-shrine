@@ -1,0 +1,17 @@
+{#- 授与品カード1枚。item を渡して使う -#}
+<article class="card"{% if item.period_to %} data-period-to="{{ item.period_to }}"{% endif %}>
+  <div class="card-img">
+    {%- if item.image %}<img src="{{ item.image | asset }}" alt="{{ item.name }}（國坂神社の授与品）" loading="lazy">{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="card-meta">
+      {%- if item.category %}<span class="badge {{ 'kin' if item.category == '常時' }}">{{ item.category }}</span>{% endif %}
+      {%- if item.price %}<span class="price">初穂料 {{ item.price }}</span>{% endif %}
+    </div>
+    <h3>{{ item.name }}</h3>
+    {%- if item.period_from or item.period_to %}
+    <p class="period">授与期間：{{ item.period_from | date_ja }}{% if item.period_to %} 〜 {{ item.period_to | date_ja }}{% endif %}</p>
+    {%- endif %}
+    {%- if item.description %}<p>{{ item.description }}</p>{% endif %}
+  </div>
+</article>

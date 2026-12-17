@@ -1,0 +1,19 @@
+{#- 交通の要約（トップ・初詣ページ共通） -#}
+<div class="access-mini">
+  <div>
+    <dl class="dl">
+      <dt>所在地</dt><dd>{{ settings.access.postal_code }} {{ settings.access.address }}</dd>
+      <dt>駐車場</dt><dd>{{ settings.access.parking }}</dd>
+      <dt>お車</dt><dd>{{ settings.access.car }}</dd>
+      <dt>電車・バス</dt><dd>{{ settings.access.train }}<br>{{ settings.access.bus }}</dd>
+      <dt>電話</dt><dd><a href="tel:{{ settings.access.tel | replace('-', '') }}">{{ settings.access.tel }}</a></dd>
+    </dl>
+    <div class="btn-row mt-m">
+      <a class="btn btn-primary" href="{{ settings.google.directions_url }}" target="_blank" rel="noopener">Googleマップで経路を見る</a>
+      <a class="btn btn-ghost" href="{{ '/access/' | asset }}">交通案内の詳細</a>
+    </div>
+  </div>
+  <div class="map-frame">
+    <iframe src="{{ settings.access.map_embed_src }}" title="國坂神社の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</div>

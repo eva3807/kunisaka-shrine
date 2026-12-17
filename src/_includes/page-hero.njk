@@ -1,0 +1,11 @@
+{#- 下層ページ共通の見出し帯。front matter の title / en / lead / heroImage を使う -#}
+<section class="page-hero">
+  {%- set img = heroImage or settings.hero.image %}
+  <img src="{{ img | asset }}" alt="" loading="eager" decoding="async">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="現在地"><a href="{{ '/' | asset }}">トップ</a><span>/</span>{{ crumb or title }}</nav>
+    <p class="eyebrow">{{ en }}</p>
+    <h1>{{ h1 or title }}</h1>
+    {%- if lead %}<p>{{ lead }}</p>{% endif %}
+  </div>
+</section>

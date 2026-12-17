@@ -1,0 +1,157 @@
+---
+layout: base.njk
+permalink: /shogatsu/
+crumb: 初詣のご案内
+en: New Year
+bodyClass: shogatsu
+eleventyComputed:
+  title: "初詣のご案内【{{ shogatsu.year_label }}】"
+  h1: "{{ shogatsu.title }}"
+  lead: "{{ shogatsu.year_label }}　{{ shogatsu.lead }}"
+  description: "鳥取県北栄町の國坂神社（延喜式内社）初詣のご案内。{{ shogatsu.year_label }}の初詣の授与所は{{ (shogatsu.days | first).date | md_wd }}から{{ (shogatsu.days | last).date | md_wd }}まで開設。元日は歳旦祭。参拝者専用駐車場あり。"
+---
+{%- set d0 = shogatsu.days | first %}{% set dN = shogatsu.days | last %}
+{%- set p0 = d0.date | dparts %}{% set pN = dN.date | dparts %}
+{%- set saitan = gyoji.items | find_by("name", "歳旦祭") %}
+{%- set newyear = jyoyohin.items | visible | by_category("正月限定") %}
+
+{% include "page-hero.njk" %}
+
+<nav class="toc" aria-label="このページの目次">
+  <div class="wrap"><ul>
+    <li><a href="#days">授与所の開設日</a></li>
+    <li><a href="#saitan">歳旦祭</a></li>
+    <li><a href="#items">正月の授与品</a></li>
+    <li><a href="#notes">ご参拝にあたって</a></li>
+    <li><a href="#access">交通・駐車場</a></li>
+  </ul></div>
+</nav>
+
+{%- if shogatsu.status_note %}
+<div class="wrap mt-m"><p class="callout shu" role="status"><strong>準備中のお知らせ</strong>　{{ shogatsu.status_note }}</p></div>
+{%- endif %}
+
+<section class="section" id="days">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <p class="eyebrow">Schedule</p>
+        <h2 class="sec-title">授与所の開設日</h2>
+        <p class="sec-lead">{{ p0.m }}月{{ p0.d }}日（{{ p0.w }}）から{{ pN.m }}月{{ pN.d }}日（{{ pN.w }}）まで、初詣の授与所を開設いたします。</p>
+      </div>
+      <p class="countdown" style="color:var(--shu)" data-countdown-start="{{ d0.date }}" data-countdown-end="{{ dN.date }}"></p>
+    </div>
+    <table class="days-table">
+      <thead><tr><th scope="col">日付</th><th scope="col">授与所の受付時間</th><th scope="col">備考</th></tr></thead>
+      <tbody>
+        {%- for d in shogatsu.days %}
+        {%- set p = d.date | dparts %}
+        <tr>
+          <th scope="row">{{ p.m }}月{{ p.d }}日（{{ p.w }}）{% if d.label %}<small>{{ d.label }}</small>{% endif %}</th>
+          <td>{% if d.hours %}{{ d.hours }}{% else %}<span class="tbd">{{ shogatsu.hours_placeholder }}</span>{% endif %}</td>
+          <td>{{ d.note }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{%- if saitan %}
+<section class="section white" id="saitan">
+  <div class="wrap split-3-2">
+    <div>
+      <p class="eyebrow">Ceremony</p>
+      <h2 class="sec-title">{{ saitan.name }}<small style="font-size:.9rem;color:var(--muted);margin-left:.6em">{{ saitan.reading }}</small></h2>
+      <p class="sec-lead">{{ saitan.body }}</p>
+    </div>
+    <dl class="dl">
+      <dt>日にち</dt><dd>{{ saitan.when }}</dd>
+      <dt>時間</dt><dd>{% if shogatsu.saitan_time %}{{ shogatsu.saitan_time }}{% else %}<span class="tbd">{{ shogatsu.hours_placeholder }}</span>{% endif %}</dd>
+    </dl>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section" id="items">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <p class="eyebrow">Offerings</p>
+        <h2 class="sec-title">正月の授与品</h2>
+        <p class="sec-lead">新しい一年を守る授与品をご用意しております。</p>
+      </div>
+      <a class="more-link" href="{{ '/jyoyohin/' | asset }}">授与品一覧</a>
+    </div>
+    {%- if newyear.length %}
+    <div class="cards">
+      {%- for item in newyear %}{% include "jyoyohin-card.njk" %}{% endfor %}
+    </div>
+    {%- else %}
+    {% include "pending-cards.njk" %}
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section white" id="notes">
+  <div class="narrow">
+    <div class="sec-head center">
+      <p class="eyebrow">Notice</p>
+      <h2 class="sec-title">ご参拝にあたって</h2>
+    </div>
+    <ul class="check-list">
+      {%- for n in shogatsu.notes %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <p class="mt-m small">お問い合わせ：國坂神社 <a href="tel:{{ settings.access.tel | replace('-', '') }}">{{ settings.access.tel }}</a></p>
+  </div>
+</section>
+
+<section class="section" id="access">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Access</p>
+      <h2 class="sec-title">交通・駐車場</h2>
+    </div>
+    {% include "access-mini.njk" %}
+    {%- if (shuhen.items | visible).length %}
+    <h3 class="h3 mt-l">初詣とあわせて ― 北栄町の周辺のみどころ</h3>
+    <div class="mt-s">{% include "shuhen.njk" %}</div>
+    {%- endif %}
+  </div>
+</section>
+
+{#- Google に初詣・歳旦祭を「行事」として伝える（日付のみ。時間は確定後に自動で入る） #}
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "國坂神社 初詣（{{ shogatsu.year_label }}）",
+    "description": "鳥取県北栄町の國坂神社で初詣の授与所を開設します。{{ p0.m }}月{{ p0.d }}日〜{{ pN.m }}月{{ pN.d }}日。参拝者専用駐車場あり。",
+    "startDate": "{{ d0.date }}",
+    "endDate": "{{ dN.date }}",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "isAccessibleForFree": true,
+    "image": ["{{ settings.hero.image }}"],
+    "url": "https://eva3807.github.io/kunisaka-shrine/shogatsu/",
+    "location": { "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine", "@type": "PlaceOfWorship", "name": "國坂神社",
+      "address": { "@type": "PostalAddress", "postalCode": "{{ settings.access.postal_code | replace('〒', '') }}", "addressRegion": "鳥取県", "addressLocality": "東伯郡北栄町", "streetAddress": "国坂1500", "addressCountry": "JP" } },
+    "organizer": { "@type": "Organization", "name": "國坂神社", "url": "https://eva3807.github.io/kunisaka-shrine/" }
+  }{% if saitan %},
+  {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    "name": "國坂神社 歳旦祭",
+    "description": "{{ saitan.body }}",
+    "startDate": "{{ p0.y + 1 if p0.m == 12 else p0.y }}-01-01",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "image": ["{{ settings.hero.image }}"],
+    "url": "https://eva3807.github.io/kunisaka-shrine/shogatsu/#saitan",
+    "location": { "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine", "@type": "PlaceOfWorship", "name": "國坂神社",
+      "address": { "@type": "PostalAddress", "postalCode": "{{ settings.access.postal_code | replace('〒', '') }}", "addressRegion": "鳥取県", "addressLocality": "東伯郡北栄町", "streetAddress": "国坂1500", "addressCountry": "JP" } },
+    "organizer": { "@type": "Organization", "name": "國坂神社", "url": "https://eva3807.github.io/kunisaka-shrine/" }
+  }{% endif %}
+]
+</script>
