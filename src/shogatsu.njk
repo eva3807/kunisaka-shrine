@@ -1,0 +1,227 @@
+---
+layout: classic.njk
+permalink: /shogatsu/
+bodyClass: shogatsu
+rawTitle: true
+eleventyComputed:
+  title: "國坂神社の初詣【{{ shogatsu.year_label }}】鳥取県北栄町｜病気平癒・健康祈願"
+  description: "鳥取県北栄町の國坂神社（延喜式内社）の初詣特設ページ。授与所は{{ (shogatsu.days | first).date | md_wd }}から{{ (shogatsu.days | last).date | md_wd }}まで開設。医薬の神・少彦名神をお祀りし、病気平癒・健康祈願の初詣に。参拝者専用駐車場あり。正月の授与品、アクセス、周辺の青山剛昌ふるさと館も。"
+---
+{#- ============================================================
+    初詣 特設ページ
+    ・時間・授与品・初穂料は、データ（shogatsu.json / jyoyohin.json）に入った確定情報だけを表示
+    ・未定のものは「決まり次第お知らせします」と表示する
+    ============================================================ -#}
+{%- set d0 = shogatsu.days | first %}{% set dN = shogatsu.days | last %}
+{%- set p0 = d0.date | dparts %}{% set pN = dN.date | dparts %}
+{%- set saitan = gyoji.items | find_by("name", "歳旦祭") %}
+{%- set offerings = jyoyohin.items | visible %}
+{%- set newyear = offerings | by_category("正月限定") %}
+{%- set regular = offerings | by_category("常時") %}
+{%- set spots = shuhen.items | visible %}
+{%- set work = (sakuhin.items | visible) | first %}
+{%- set tel = settings.access.tel | replace('-', '') %}
+
+<header class="subhero" style="--bg: url('{{ settings.hero.image | asset }}')">
+  <p class="crumbs"><a href="{{ '/' | asset }}">國坂神社 トップ</a>　／　初詣のご案内</p>
+  <span class="en">NEW YEAR {{ p0.y + 1 if p0.m == 12 else p0.y }}</span>
+  <h1>{{ shogatsu.title }}</h1>
+  <p>{{ shogatsu.lead }}</p>
+  <p class="countdown" data-countdown-start="{{ d0.date }}" data-countdown-end="{{ dN.date }}"></p>
+</header>
+
+{#- ひと目でわかる要点 #}
+<div class="facts">
+  <div class="fact"><span class="k">授与所</span><span class="v">{{ p0.m }}/{{ p0.d }}（{{ p0.w }}）〜 {{ pN.m }}/{{ pN.d }}（{{ pN.w }}）</span></div>
+  <div class="fact"><span class="k">受付時間</span><span class="v">{% if d0.hours %}<a href="#days">日ごとの時間を見る</a>{% else %}{{ shogatsu.hours_placeholder }}{% endif %}</span></div>
+  <div class="fact"><span class="k">駐車場</span><span class="v">参拝者専用駐車場あり</span></div>
+  <div class="fact"><span class="k">お車</span><span class="v">{{ settings.access.car | replace('山陰自動車道', '') }}</span></div>
+</div>
+
+<nav class="page-toc" aria-label="このページの目次">
+  <a href="#days">開設日</a><a href="#items">授与品</a><a href="#wish">ご祈願</a><a href="#faq">よくある質問</a><a href="#access">交通</a>
+</nav>
+
+<section id="days">
+  <div class="section-header reveal">
+    <span>SCHEDULE</span>
+    <h2>授与所の開設日</h2>
+  </div>
+  <p class="lead-center reveal">{{ p0.m }}月{{ p0.d }}日（{{ p0.w }}）から{{ pN.m }}月{{ pN.d }}日（{{ pN.w }}）まで、初詣の授与所を開設いたします。</p>
+  <table class="days-table reveal">
+    <thead><tr><th scope="col">日付</th><th scope="col">授与所の受付時間</th><th scope="col">備考</th></tr></thead>
+    <tbody>
+      {%- for d in shogatsu.days %}{% set p = d.date | dparts %}
+      <tr>
+        <th scope="row">{{ p.m }}月{{ p.d }}日（{{ p.w }}）{% if d.label %}<small>{{ d.label }}</small>{% endif %}</th>
+        <td>{% if d.hours %}{{ d.hours }}{% else %}<span class="tbd">{{ shogatsu.hours_placeholder }}</span>{% endif %}</td>
+        <td>{{ d.note }}</td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- if saitan %}
+  <div class="offer-howto reveal" id="saitan">
+    <p><strong style="color: var(--shuiro);">{{ saitan.when }}　{{ saitan.name }}（{{ saitan.reading }}）</strong>{% if shogatsu.saitan_time %}　{{ shogatsu.saitan_time }}{% endif %}</p>
+    <p>{{ saitan.body }}</p>
+  </div>
+  {%- endif %}
+  {%- if shogatsu.status_note %}<p class="lead-center small-note reveal">{{ shogatsu.status_note }}</p>{% endif %}
+</section>
+
+<section id="items" style="background: #fff;">
+  <div class="section-header reveal">
+    <span>OFFERINGS</span>
+    <h2>正月の授与品</h2>
+  </div>
+  {%- if newyear.length or regular.length %}
+  <p class="lead-center reveal">初穂料は授与所にてお納めください。数に限りのある授与品もございます。</p>
+  {%- for list in [newyear, regular] %}{% if list.length %}
+  <div class="offer-group">
+    <h3 class="group-title">{{ "正月の授与品" if loop.first else "通年の授与品" }}</h3>
+    <div class="grid reveal">
+      {%- for item in list %}
+      <div class="card"{% if item.period_to %} data-period-to="{{ item.period_to }}"{% endif %}>
+        {%- if item.image %}<div class="jyoyohin-img" role="img" aria-label="{{ item.name }}" style="background-image: url('{{ item.image | asset }}');"></div>{% else %}<div class="jyoyohin-img is-pending">写真 準備中</div>{% endif %}
+        <div class="jyoyohin-meta">{% if item.price %}<span class="price">初穂料 {{ item.price }}</span>{% endif %}</div>
+        <h3>{{ item.name }}</h3>
+        {%- if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  {%- endif %}{% endfor %}
+  {%- else %}
+  <p class="lead-center reveal">正月の授与品は、写真と初穂料を添えて準備ができ次第このページに掲載いたします。</p>
+  <div class="grid reveal">
+    {%- for n in [1, 2, 3] %}
+    <div class="card is-pending" aria-hidden="true"><div class="jyoyohin-img">写真 準備中</div><h3>正月の授与品</h3><p>準備ができ次第、掲載いたします。</p></div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>
+
+<section id="wish">
+  <div class="section-header reveal">
+    <span>FOR YOU</span>
+    <h2>こんな方の初詣に</h2>
+  </div>
+  <div class="wish-grid">
+    <article class="wish reveal">
+      <p class="wish-no">一</p>
+      <h3>病気平癒・健康を願う方へ</h3>
+      <p>御祭神の<strong>少彦名神（すくなひこなのかみ）</strong>は、医薬・温泉の法を定め、人々の病を治す術を広めた神様です。江戸時代には「医薬の神」としての名声が中国地方一帯に広まり、疫病が流行した際には多くの人々が病気平癒を祈願したと伝えられています。</p>
+      <p>ご自身やご家族の健康を願う一年のはじまりに、ぜひお参りください。</p>
+      <a class="text-link" href="{{ '/' | asset }}#deity">御祭神について詳しく →</a>
+    </article>
+    <article class="wish reveal">
+      <p class="wish-no">二</p>
+      <h3>北栄町・鳥取県中部で初詣先をお探しの方へ</h3>
+      <p>國坂神社は、平安時代の『延喜式』にも名が記された<strong>延喜式内社</strong>です。千年を超えてこの国坂の地で祀られてきました。</p>
+      <p>境内に<strong>参拝者専用の駐車場</strong>がございます。お近くにお住まいの方、新しくこの地域に越して来られた方も、どうぞお気軽にお参りください。</p>
+      <a class="text-link" href="#access">交通・駐車場を見る →</a>
+    </article>
+    <article class="wish reveal">
+      <p class="wish-no">三</p>
+      <h3>初詣で北栄町を訪れる方へ</h3>
+      {%- if work %}
+      <p>國坂神社は、白泉社「花とゆめ」連載『{{ work.title | replace('「', '') | replace('」', '') }}』で神門や境内のモデルとなった神社です。作品に描かれた神門を、境内で実際にご覧いただけます。</p>
+      {%- endif %}
+      {%- for s in spots | take(1) %}
+      <p>同じ北栄町内には<strong>{{ s.name }}</strong>もございます。初詣とあわせて、北栄町をお楽しみください。</p>
+      {%- endfor %}
+      <a class="text-link" href="#nearby">周辺のみどころ →</a>
+    </article>
+  </div>
+</section>
+
+<section id="notes" style="background: #fff;">
+  <div class="section-header reveal">
+    <span>NOTICE</span>
+    <h2>ご参拝にあたって</h2>
+  </div>
+  <ul class="check-list reveal">
+    {%- for n in shogatsu.notes %}<li>{{ n }}</li>{% endfor %}
+  </ul>
+</section>
+
+{#- 初詣のよくある質問（すべてサイトに載っている確定情報から作る） #}
+{%- set faqs = [
+  ["初詣の授与所はいつ開いていますか？", p0.m + "月" + p0.d + "日（" + p0.w + "）から" + pN.m + "月" + pN.d + "日（" + pN.w + "）まで開設いたします。" + ("受付時間はこのページの「授与所の開設日」をご覧ください。" if d0.hours else "受付時間は決まり次第このページでお知らせいたします。")],
+  ["駐車場はありますか？", "境内に参拝者専用の駐車場がございます。"],
+  ["どのようなご利益がありますか？", "御祭神の少彦名神は医薬の神として知られ、病気平癒・身体健康、産業開発・商売繁盛、厄除け・災難除けの御神徳をいただけます。"],
+  ["御朱印はいただけますか？", "社務所にて承っております。神職が不在の場合もございますので、初詣の期間以外は事前にお電話（" + settings.access.tel + "）でご確認ください。"],
+  ["車でのアクセスを教えてください。", settings.access.car + "です。所在地は" + settings.access.postal_code + " " + settings.access.address + "です。"]
+] %}
+<section id="faq">
+  <div class="section-header reveal">
+    <span>FAQ</span>
+    <h2>初詣のよくある質問</h2>
+  </div>
+  <div class="reveal" style="max-width: 800px; margin: 0 auto;">
+    {%- for f in faqs %}
+    <div class="faq-item">
+      <div class="faq-question">{{ f[0] }} <span>▼</span></div>
+      <div class="faq-answer">{{ f[1] }}</div>
+    </div>
+    {%- endfor %}
+  </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [{% for f in faqs %}{ "@type": "Question", "name": {{ f[0] | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f[1] | dump | safe }} } }{% if not loop.last %},{% endif %}{% endfor %}]
+  }
+  </script>
+</section>
+
+{%- if spots.length %}
+<section id="nearby" style="background: #fff;">
+  <div class="section-header reveal">
+    <span>NEARBY</span>
+    <h2>初詣とあわせて ― 周辺のみどころ</h2>
+  </div>
+  <div class="spots reveal">
+    {%- for s in spots %}
+    <article class="spot">
+      <p class="area">{{ s.area }}</p>
+      <h3>{{ s.name }}</h3>
+      <p>{{ s.body }}</p>
+      {%- if s.url %}<a class="link" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.link_label or "公式サイト" }} →</a>{% endif %}
+      {%- if s.caution %}<p class="caution">※{{ s.caution }}</p>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+{%- endif %}
+
+<section id="access">
+  <div class="section-header reveal">
+    <span>ACCESS</span>
+    <h2>交通・駐車場</h2>
+  </div>
+  <div class="access-container reveal">
+    <div class="access-info">
+      <dl>
+        <dt style="font-weight: 900; color: var(--shuiro); margin-top: 10px;">所在地</dt>
+        <dd>{{ settings.access.postal_code }} {{ settings.access.address }}</dd>
+        <dt style="font-weight: 900; color: var(--shuiro); margin-top: 20px;">駐車場</dt>
+        <dd>{{ settings.access.parking }}</dd>
+        <dt style="font-weight: 900; color: var(--shuiro); margin-top: 20px;">お車でのアクセス</dt>
+        <dd>{{ settings.access.car }}</dd>
+        <dt style="font-weight: 900; color: var(--shuiro); margin-top: 20px;">公共交通機関</dt>
+        <dd>{{ settings.access.train }}<br>{{ settings.access.bus }}</dd>
+        <dt style="font-weight: 900; color: var(--shuiro); margin-top: 20px;">お問い合わせ</dt>
+        <dd><a href="tel:{{ tel }}">{{ settings.access.tel }}</a></dd>
+      </dl>
+      <div class="access-actions">
+        <a class="btn-line btn-fill" href="{{ settings.google.directions_url }}" target="_blank" rel="noopener">Googleマップで経路を見る</a>
+        <a class="btn-line" href="tel:{{ tel }}">電話する</a>
+      </div>
+    </div>
+    <div class="access-map">
+      <iframe title="國坂神社の地図" src="{{ settings.access.map_embed_src }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+  <p class="center" style="margin-top: 40px;"><a class="btn-line" href="{{ '/' | asset }}">國坂神社 公式サイトのトップへ</a></p>
+</section>

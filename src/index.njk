@@ -403,6 +403,7 @@ footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 
     <nav id="navbar">
         <a href="#" class="logo">國坂神社</a>
         <ul class="nav-links">
+            <li><a href="{{ '/shogatsu/' | asset }}" style="color: var(--shuiro);">初詣</a></li>
             <li><a href="#news">お知らせ</a></li>
             <li><a href="#history">由緒</a></li>
             <li><a href="#deity">祭神</a></li>
@@ -424,6 +425,7 @@ footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 
     <!-- スマホ用：全画面メニュー -->
     <div class="nav-overlay" id="navOverlay">
         <ul>
+            <li><a href="{{ '/shogatsu/' | asset }}">初詣のご案内</a></li>
             <li><a href="#news">お知らせ</a></li>
             <li><a href="#history">由緒</a></li>
             <li><a href="#deity">祭神</a></li>
@@ -462,6 +464,7 @@ footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 
                 {% if item.important %}<span class="news-badge">重要</span>{% endif %}
                 <div class="news-title">{{ item.title }}</div>
                 <p>{{ item.body }}</p>
+                {% if item.link %}<p style="margin-top: 10px;"><a href="{{ item.link | asset }}" style="color: var(--shuiro); font-weight: 700;">詳しくはこちら →</a></p>{% endif %}
             </div>
             {% endfor %}
         </div>

@@ -1,0 +1,299 @@
+:root {
+    --shuiro: #a52a2a;      /* 朱色 */
+    --kin: #b09a5b;        /* 金色 */
+    --washiiro: #f9f7f0;    /* 和紙色 */
+    --sumiiro: #1c1c1c;     /* 墨色 */
+    --gold-grad: linear-gradient(135deg, #b09a5b 0%, #f7ef8a 50%, #b09a5b 100%);
+    --glass: rgba(249, 247, 240, 0.9);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Noto Serif JP', serif;
+    background-color: var(--washiiro);
+    color: var(--sumiiro);
+    line-height: 1.8;
+    overflow-x: hidden;
+}
+
+/* --- Loading Animation --- */
+#loader {
+    position: fixed; width: 100%; height: 100%; background: var(--sumiiro);
+    z-index: 9999; display: flex; justify-content: center; align-items: center;
+    transition: 1s ease;
+}
+.loader-logo { color: var(--kin); font-size: 2rem; letter-spacing: 1rem; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+/* --- Navigation --- */
+nav {
+    position: fixed; top: 0; width: 100%; padding: 25px 50px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000; transition: 0.5s;
+}
+nav.scrolled {
+    background: var(--glass); padding: 15px 50px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.1); border-bottom: 2px solid var(--kin);
+}
+.logo { font-size: 1.8rem; font-weight: 900; color: var(--shuiro); text-decoration: none; letter-spacing: 0.3rem; }
+.nav-links { display: flex; list-style: none; }
+.nav-links li { margin-left: 25px; }
+.nav-links a { text-decoration: none; color: var(--sumiiro); font-weight: 700; font-size: 0.85rem; transition: 0.3s; }
+nav:not(.scrolled) .nav-links a { color: #fff; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+.nav-links a:hover { color: var(--shuiro); }
+
+/* --- Hero Section --- */
+.hero {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; background: #000;
+}
+.hero-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 120%;
+    background-size: cover; background-position: center; z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; text-align: center; color: #fff; }
+.hero-content h1 {
+    font-size: clamp(3rem, 10vw, 6rem); letter-spacing: 1.5rem; margin-bottom: 20px;
+    background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(2px 2px 10px rgba(0,0,0,0.5));
+}
+.hero-content p { font-size: 1.2rem; letter-spacing: 0.5rem; }
+
+/* --- Common Section Styling --- */
+section { padding: 120px 10%; position: relative; }
+.section-header { text-align: center; margin-bottom: 80px; }
+.section-header span { color: var(--kin); font-weight: 700; letter-spacing: 0.3rem; display: block; margin-bottom: 10px; }
+.section-header h2 { font-size: 2.8rem; color: var(--shuiro); position: relative; }
+
+/* --- History Timeline --- */
+.history-container { display: flex; flex-wrap: wrap; gap: 50px; }
+.history-text { flex: 1.5; }
+.history-timeline { flex: 1; border-left: 2px solid var(--kin); padding-left: 30px; }
+.timeline-item { position: relative; margin-bottom: 40px; }
+.timeline-item::before {
+    content: ""; position: absolute; left: -41px; top: 5px;
+    width: 20px; height: 20px; background: var(--shuiro); border-radius: 50%;
+    box-shadow: 0 0 10px var(--kin);
+}
+.timeline-year { font-weight: 900; color: var(--shuiro); font-size: 1.3rem; display: block; }
+
+/* --- Cards & Grid --- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.card {
+    background: #fff; padding: 40px; border: 1px solid rgba(176,154,91,0.2);
+    transition: 0.5s; position: relative; overflow: hidden;
+}
+.card:hover {
+    transform: translateY(-15px) rotateX(5deg);
+    box-shadow: 0 20px 40px rgba(176,154,91,0.2);
+    border-color: var(--kin);
+}
+.card h3 { color: var(--shuiro); margin-bottom: 20px; border-bottom: 1px solid var(--kin); padding-bottom: 10px; }
+
+/* --- Event Table --- */
+.event-table { width: 100%; border-collapse: collapse; background: #fff; }
+.event-table th, .event-table td { padding: 25px; border-bottom: 1px solid #eee; text-align: left; }
+.event-table th { color: var(--shuiro); width: 25%; font-size: 1.1rem; }
+
+/* --- FAQ Accordion --- */
+.faq-item { background: #fff; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+.faq-question { padding: 20px; cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.faq-answer { padding: 0 20px 20px; display: none; color: #555; border-top: 1px solid #eee; padding-top: 20px; }
+
+/* --- Access Info --- */
+.access-container { display: flex; flex-wrap: wrap; gap: 40px; background: #fff; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.access-info { flex: 1; min-width: 300px; }
+.access-map { flex: 1.5; min-width: 300px; height: 450px; border: 4px solid var(--kin); }
+
+/* --- Footer --- */
+
+  /* --- Media Section --- */
+  .media-grid { display: flex; flex-wrap: wrap; gap: 40px; }
+  .media-card { flex: 1 1 400px; }
+  .media-card img { width: 100%; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.15); }
+
+footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 50px; text-align: center; }
+.footer-logo { font-size: 2.5rem; color: var(--kin); margin-bottom: 20px; letter-spacing: 0.5rem; }
+
+/* --- Reveal Animations --- */
+.reveal { opacity: 0; transform: translateY(50px); transition: 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- お知らせ / 授与品 / 御朱印（GUI管理セクション） --- */
+.news-list { max-width: 800px; margin: 0 auto; }
+.news-item { background: #fff; border: 1px solid rgba(176,154,91,0.3); border-left: 5px solid var(--kin); padding: 25px 30px; margin-bottom: 15px; }
+.news-item.is-important { border-left-color: var(--shuiro); }
+.news-date { color: var(--kin); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1rem; }
+.news-title { color: var(--shuiro); font-size: 1.2rem; font-weight: 700; margin: 5px 0 10px; }
+.news-badge { display: inline-block; background: var(--shuiro); color: #fff; font-size: 0.7rem; padding: 2px 10px; border-radius: 3px; margin-left: 10px; vertical-align: middle; }
+.jyoyohin-img { height: 200px; background-size: cover; background-position: center; margin-bottom: 20px; background-color: #f0ede2; }
+.jyoyohin-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.tag { display: inline-block; font-size: 0.75rem; padding: 3px 12px; border-radius: 3px; background: var(--kin); color: #fff; }
+.price { font-weight: 900; color: var(--shuiro); font-size: 1.1rem; }
+.period { font-size: 0.8rem; color: #777; }
+.goshuin-box { max-width: 900px; margin: 0 auto; background: #fff; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.goshuin-box dl { display: grid; grid-template-columns: 140px 1fr; gap: 10px 20px; }
+.goshuin-box dt { font-weight: 900; color: var(--shuiro); }
+.empty-note { text-align: center; color: #999; }
+
+/* --- 行事カレンダー --- */
+.cal-layout { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+.cal-panel { flex: 1.4 1 420px; background: #fff; border: 1px solid rgba(176,154,91,0.35); padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.cal-title { font-size: 1.5rem; font-weight: 900; color: var(--shuiro); letter-spacing: 0.1rem; }
+.cal-nav { background: none; border: 1px solid var(--kin); color: var(--kin); font-family: inherit;
+           font-size: 1.1rem; width: 44px; height: 44px; cursor: pointer; transition: 0.3s; border-radius: 2px; }
+.cal-nav:hover { background: var(--kin); color: #fff; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-dow { text-align: center; font-size: 0.8rem; font-weight: 700; padding: 8px 0; color: #666; }
+.cal-dow.sun { color: var(--shuiro); }
+.cal-dow.sat { color: #3a6ea5; }
+.cal-cell { min-height: 74px; border: 1px solid #f0ede2; padding: 6px; font-size: 0.85rem; background: #fdfcf7; }
+.cal-cell.empty { background: transparent; border-color: transparent; }
+.cal-cell.today { border: 2px solid var(--kin); background: #fffdf2; }
+.cal-cell.has-event { cursor: pointer; }
+.cal-cell.has-event:hover { background: #f6f1e0; }
+.cal-cell.selected { background: #f3ead0; border-color: var(--kin); }
+.cal-num { font-weight: 700; color: #444; }
+.cal-cell.sun .cal-num { color: var(--shuiro); }
+.cal-cell.sat .cal-num { color: #3a6ea5; }
+.cal-tag { display: block; margin-top: 3px; font-size: 0.65rem; line-height: 1.35; color: #fff;
+           background: var(--shuiro); padding: 1px 4px; border-radius: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-tag.notice { background: var(--kin); }
+.cal-detail { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; min-height: 60px; }
+.cal-detail h4 { color: var(--shuiro); margin-bottom: 6px; }
+.cal-detail .meta { font-size: 0.85rem; color: #777; margin-bottom: 8px; }
+.cal-detail .hint { color: #999; font-size: 0.9rem; }
+
+/* --- 次の行事 --- */
+.upcoming { flex: 1 1 300px; }
+.upcoming h3 { color: var(--shuiro); font-size: 1.3rem; border-bottom: 1px solid var(--kin); padding-bottom: 10px; margin-bottom: 20px; }
+.up-item { background: #fff; border: 1px solid rgba(176,154,91,0.3); padding: 18px 20px; margin-bottom: 12px; display: flex; gap: 16px; align-items: flex-start; }
+.up-date { flex: 0 0 62px; text-align: center; border-right: 1px solid #eee; padding-right: 12px; }
+.up-date .m { display: block; font-size: 0.75rem; color: var(--kin); font-weight: 700; }
+.up-date .d { display: block; font-size: 1.6rem; font-weight: 900; color: var(--shuiro); line-height: 1.2; }
+.up-body .name { font-weight: 700; color: var(--sumiiro); }
+.up-body .sub { font-size: 0.8rem; color: #777; margin-top: 3px; }
+.up-cat { display: inline-block; font-size: 0.68rem; padding: 1px 8px; border-radius: 2px; background: var(--kin); color: #fff; margin-left: 8px; vertical-align: middle; }
+
+/* --- スマホ用メニュー（三本線ボタンと全画面メニュー） --- */
+.nav-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    width: 48px; height: 48px; padding: 12px; z-index: 1200;
+}
+.nav-toggle span {
+    display: block; height: 2px; width: 100%; background: #fff; margin: 5px 0;
+    transition: 0.3s; border-radius: 1px; box-shadow: 0 0 3px rgba(0,0,0,0.4);
+}
+nav.scrolled .nav-toggle span { background: var(--shuiro); box-shadow: none; }
+body.menu-open .nav-toggle span { background: var(--kin); box-shadow: none; }
+body.menu-open .nav-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+body.menu-open .nav-toggle span:nth-child(2) { opacity: 0; }
+body.menu-open .nav-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-overlay {
+    position: fixed; inset: 0; background: var(--sumiiro); z-index: 1100;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; padding: 74px 0 28px;
+    opacity: 0; visibility: hidden; transition: 0.4s ease;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+body.menu-open .nav-overlay { opacity: 1; visibility: visible; }
+body.menu-open { overflow: hidden; }
+/* メニューを開いている間は、閉じるボタンをメニューより前面に出す */
+body.menu-open #navbar { z-index: 1200; background: transparent; box-shadow: none; border-bottom: none; }
+body.menu-open .logo { color: var(--kin); }
+.nav-overlay ul { list-style: none; text-align: center; }
+.nav-overlay li { margin: 2px 0; }
+.nav-overlay a {
+    display: block; color: var(--kin); text-decoration: none; font-size: 1.05rem;
+    font-weight: 700; letter-spacing: 0.25rem; line-height: 1.4;
+    padding: 9px 40px; transition: 0.3s;
+}
+.nav-overlay a:active, .nav-overlay a:hover { color: #fff; }
+
+/* 見出しへ移動したとき、固定メニューの下に隠れないようにする */
+section { scroll-margin-top: 80px; }
+
+/* 指で触る端末では、マウス前提の立体ホバーを無効にする */
+@media (hover: none) {
+    .card:hover { transform: none; box-shadow: none; border-color: rgba(176,154,91,0.2); }
+    .cal-cell.has-event:hover { background: #fdfcf7; }
+}
+
+/* ===== タブレット以下 ===== */
+@media (max-width: 900px) {
+    section { padding: 90px 6%; }
+    .section-header { margin-bottom: 50px; }
+    .section-header h2 { font-size: 2.1rem; }
+    .cal-layout { gap: 30px; }
+}
+
+/* ===== スマートフォン ===== */
+@media (max-width: 768px) {
+    nav { padding: 10px 16px; }
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .logo { font-size: 1.4rem; letter-spacing: 0.2rem; }
+
+    section { padding: 64px 5%; scroll-margin-top: 64px; }
+    .section-header { margin-bottom: 40px; }
+    .section-header h2 { font-size: 1.75rem; }
+    .section-header span { font-size: 0.75rem; }
+
+    .hero-content h1 { font-size: 2.6rem; letter-spacing: 0.5rem; margin-bottom: 14px; }
+    .hero-content p { font-size: 0.95rem; letter-spacing: 0.15rem; padding: 0 6%; }
+
+    .card { padding: 24px; }
+    .grid { gap: 20px; }
+
+    /* 年中行事の表を縦積みにする */
+    .event-table, .event-table tbody, .event-table tr, .event-table th, .event-table td {
+        display: block; width: 100%;
+    }
+    .event-table tr { border-bottom: 1px solid #eee; }
+    .event-table th { padding: 18px 18px 0; border-bottom: none; font-size: 1rem; }
+    .event-table td { padding: 4px 18px 18px; border-bottom: none; }
+
+    /* カレンダー */
+    .cal-panel { padding: 14px; }
+    .cal-grid { gap: 2px; }
+    .cal-cell { min-height: 50px; padding: 3px; }
+    .cal-num { font-size: 0.8rem; }
+    /* 行事名は入りきらないため印（点）で示し、日を押すと下に詳細を出す */
+    .cal-tag {
+        display: inline-block; width: 7px; height: 7px; padding: 0;
+        margin: 4px 2px 0 0; border-radius: 50%; font-size: 0; line-height: 0; overflow: hidden;
+    }
+    .cal-nav { width: 40px; height: 40px; }
+    .cal-title { font-size: 1.2rem; }
+
+    /* お知らせ・次の行事 */
+    .news-item { padding: 18px 20px; }
+    .up-item { padding: 14px 16px; }
+
+    /* 御朱印・交通 */
+    .goshuin-box { padding: 24px; }
+    .goshuin-box dl { grid-template-columns: 1fr; gap: 4px; }
+    .goshuin-box dt { margin-top: 12px; }
+    .access-container { padding: 20px; gap: 24px; }
+    .access-map { height: 280px; min-width: 0; border-width: 3px; }
+
+    /* 由緒の年表 */
+    .history-timeline { padding-left: 22px; }
+    .timeline-item::before { left: -32px; width: 16px; height: 16px; }
+
+    footer { padding: 60px 6% 40px; }
+    .footer-logo { font-size: 1.8rem; }
+}
+
+/* ===== 小さめのスマートフォン ===== */
+@media (max-width: 400px) {
+    .hero-content h1 { font-size: 2.1rem; letter-spacing: 0.3rem; }
+    .section-header h2 { font-size: 1.55rem; }
+    .cal-panel { padding: 10px; }
+    .cal-cell { min-height: 44px; }
+    .cal-dow { font-size: 0.7rem; padding: 5px 0; }
+    .card { padding: 20px; }
+}

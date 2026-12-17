@@ -1,0 +1,110 @@
+{#- ============================================================
+    國坂神社 共通の枠（前のサイトのデザインを引き継いだもの）
+    各ページの front matter：title（無ければトップ用）/ description
+    ============================================================ -#}
+{%- set siteUrl = "https://eva3807.github.io/kunisaka-shrine" -%}
+{%- set pageUrl = siteUrl + page.url -%}
+{%- set fullTitle = (title if rawTitle else title + " | 國坂神社（鳥取県北栄町）") if title else "國坂神社 公式サイト | 鳥取県北栄町 延喜式内社・初詣" -%}
+{%- set desc = description or "鳥取県北栄町に鎮座する延喜式内社・國坂神社（くにさかじんじゃ）の公式サイト。少彦名神を祀り、医薬・病気平癒・産業振興の御神徳があります。" -%}
+{%- set home = '/' | asset -%}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CCX84LC5QE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CCX84LC5QE');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#a52a2a">
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="keywords" content="國坂神社,国坂神社,くにさかじんじゃ,初詣,鳥取 初詣,北栄町 初詣,鳥取,北栄町,延喜式内社,式内社,少彦名神,神社,伯耆国,四宮,病気平癒,医薬,御朱印,神さま学校の落ちこぼれ,青山剛昌ふるさと館">
+<link rel="canonical" href="{{ pageUrl }}">
+{%- if page.url == "/" %}
+<meta name="google-site-verification" content="sFEv2Qx1y1N9sSZpBDVJxPcOf2Mx9Yv5W7dPXW-e8EU" />
+<meta name="msvalidate.01" content="7CF5AF82AC7357022D843F7EAB82D9FF" />
+{%- endif %}
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:type" content="{{ 'website' if page.url == '/' else 'article' }}">
+<meta property="og:url" content="{{ pageUrl }}">
+<meta property="og:site_name" content="國坂神社">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="{{ settings.hero.image }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ fullTitle }}">
+<meta name="twitter:description" content="鳥取県北栄町 延喜式内社 少彦名神を祀る神社">
+<meta name="geo.region" content="JP-31">
+<meta name="geo.placename" content="鳥取県東伯郡北栄町国坂">
+<meta name="geo.position" content="{{ settings.google.latitude }};{{ settings.google.longitude }}">
+<meta name="ICBM" content="{{ settings.google.latitude }}, {{ settings.google.longitude }}">
+<link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | asset }}">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/classic.css' | asset }}">
+<link rel="stylesheet" href="{{ '/assets/classic-plus.css' | asset }}">
+{%- include "jsonld.njk" %}
+</head>
+<body class="{{ bodyClass }}">
+
+<div id="loader"><div class="loader-logo">國坂神社</div></div>
+
+<nav id="navbar">
+  <a href="{{ home }}" class="logo">國坂神社</a>
+  <ul class="nav-links">
+    {%- if shogatsu.published %}<li data-until="{{ shogatsu.show_until }}"><a href="{{ '/shogatsu/' | asset }}" class="nav-season">初詣</a></li>{% endif %}
+    <li><a href="{{ home }}#media">作品</a></li>
+    <li><a href="{{ home }}#jyoyohin">授与品</a></li>
+    <li><a href="{{ home }}#news">お知らせ</a></li>
+    <li><a href="{{ home }}#history">由緒</a></li>
+    <li><a href="{{ home }}#deity">祭神</a></li>
+    <li><a href="{{ home }}#events">行事</a></li>
+    <li><a href="{{ home }}#calendar">暦</a></li>
+    <li><a href="{{ home }}#goshuin">御朱印</a></li>
+    <li><a href="{{ '/shogatsu/' | asset }}#nearby">周辺</a></li>
+    <li><a href="{{ home }}#access">交通</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navOverlay">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-overlay" id="navOverlay">
+  <ul>
+    {%- if shogatsu.published %}<li data-until="{{ shogatsu.show_until }}"><a href="{{ '/shogatsu/' | asset }}" class="nav-season">初詣のご案内</a></li>{% endif %}
+    <li><a href="{{ home }}#media">作品のご紹介</a></li>
+    <li><a href="{{ home }}#jyoyohin">授与品</a></li>
+    <li><a href="{{ home }}#news">お知らせ</a></li>
+    <li><a href="{{ home }}#history">由緒</a></li>
+    <li><a href="{{ home }}#deity">祭神</a></li>
+    <li><a href="{{ home }}#precincts">境内</a></li>
+    <li><a href="{{ home }}#events">年中行事</a></li>
+    <li><a href="{{ home }}#calendar">行事カレンダー</a></li>
+    <li><a href="{{ home }}#goshuin">御朱印</a></li>
+    <li><a href="{{ '/shogatsu/' | asset }}#nearby">周辺のみどころ</a></li>
+    <li><a href="{{ home }}#access">交通案内</a></li>
+  </ul>
+  <a class="overlay-tel" href="tel:{{ settings.access.tel | replace('-', '') }}">お電話 {{ settings.access.tel }}</a>
+</div>
+
+{{ content | safe }}
+
+<footer>
+  <div class="footer-logo">國坂神社</div>
+  <p style="margin-bottom: 8px; opacity: 0.8;">{{ settings.access.postal_code }} {{ settings.access.address }}</p>
+  <p style="margin-bottom: 8px; opacity: 0.8;">電話 <a href="tel:{{ settings.access.tel | replace('-', '') }}" style="color:inherit">{{ settings.access.tel }}</a>　／　{{ settings.access.parking }}</p>
+  <p class="footer-links">
+    <a href="{{ settings.google.profile_url or settings.google.maps_url }}" target="_blank" rel="noopener">Googleマップ</a>
+    {%- if settings.sns.instagram_url %}<a href="{{ settings.sns.instagram_url }}" target="_blank" rel="noopener">Instagram {{ settings.sns.instagram_handle }}</a>{% endif %}
+    {%- if settings.google.review_url %}<a href="{{ settings.google.review_url }}" target="_blank" rel="noopener">Googleで口コミを書く</a>{% endif %}
+  </p>
+  <p style="font-size: 0.8rem; opacity: 0.5; margin-top: 20px;">&copy; Kunisaka Shrine. All Rights Reserved.</p>
+</footer>
+
+<script src="{{ '/assets/classic.js' | asset }}"></script>
+</body>
+</html>

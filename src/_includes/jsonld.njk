@@ -1,0 +1,62 @@
+{#- Google 向けの構造化データ（神社の所在地・初詣・歳旦祭）。初詣の日付は shogatsu.json から作る -#}
+{%- set siteUrl = "https://eva3807.github.io/kunisaka-shrine" -%}
+{%- set d0 = shogatsu.days | first %}{% set dN = shogatsu.days | last %}
+{%- set p0 = d0.date | dparts %}{% set pN = dN.date | dparts %}
+{%- set saitan = gyoji.items | find_by("name", "歳旦祭") %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["PlaceOfWorship", "TouristAttraction"],
+      "@id": "{{ siteUrl }}/#shrine",
+      "name": "國坂神社",
+      "alternateName": ["国坂神社", "くにさかじんじゃ"],
+      "description": "鳥取県北栄町に鎮座する延喜式内社。御祭神は少彦名神。",
+      "url": "{{ siteUrl }}/",
+      "telephone": "{{ settings.access.tel }}",
+      "image": "{{ settings.hero.image }}",
+      "address": { "@type": "PostalAddress", "postalCode": "{{ settings.access.postal_code | replace('〒', '') }}", "addressRegion": "鳥取県", "addressLocality": "東伯郡北栄町", "streetAddress": "国坂1500", "addressCountry": "JP" },
+      "geo": { "@type": "GeoCoordinates", "latitude": {{ settings.google.latitude }}, "longitude": {{ settings.google.longitude }} },
+      "hasMap": "{{ settings.google.profile_url or settings.google.maps_url }}",
+      "publicAccess": true,
+      "isAccessibleForFree": true,
+      "amenityFeature": [{ "@type": "LocationFeatureSpecification", "name": "参拝者専用駐車場", "value": true }],
+      "sameAs": [{% set sep = joiner() %}{% if settings.sns.instagram_url %}{{ sep() }}"{{ settings.sns.instagram_url }}"{% endif %}{% if settings.google.profile_url %}{{ sep() }}"{{ settings.google.profile_url }}"{% endif %}]
+    },
+    {
+      "@type": "WebSite",
+      "name": "國坂神社 公式サイト",
+      "url": "{{ siteUrl }}/",
+      "inLanguage": "ja",
+      "publisher": { "@id": "{{ siteUrl }}/#shrine" }
+    }{% if shogatsu.published and d0 %},
+    {
+      "@type": "Event",
+      "name": "國坂神社 初詣（{{ shogatsu.year_label }}）",
+      "description": "鳥取県北栄町の國坂神社で初詣の授与所を開設します。{{ p0.m }}月{{ p0.d }}日〜{{ pN.m }}月{{ pN.d }}日。参拝者専用駐車場あり。",
+      "startDate": "{{ d0.date }}",
+      "endDate": "{{ dN.date }}",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "isAccessibleForFree": true,
+      "image": ["{{ settings.hero.image }}"],
+      "url": "{{ siteUrl }}/shogatsu/",
+      "location": { "@id": "{{ siteUrl }}/#shrine" },
+      "organizer": { "@type": "Organization", "name": "國坂神社", "url": "{{ siteUrl }}/" }
+    }{% if saitan %},
+    {
+      "@type": "Event",
+      "name": "國坂神社 {{ saitan.name }}",
+      "description": "{{ saitan.body }}",
+      "startDate": "{{ (p0.y + 1) if p0.m == 12 else p0.y }}-01-01",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": ["{{ settings.hero.image }}"],
+      "url": "{{ siteUrl }}/shogatsu/#saitan",
+      "location": { "@id": "{{ siteUrl }}/#shrine" },
+      "organizer": { "@type": "Organization", "name": "國坂神社", "url": "{{ siteUrl }}/" }
+    }{% endif %}{% endif %}
+  ]
+}
+</script>
