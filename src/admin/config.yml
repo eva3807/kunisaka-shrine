@@ -26,37 +26,6 @@ locale: ja
 
 collections:
   # ---------------------------------------------------------
-  - name: shogatsu
-    label: "初詣のご案内（正月特設）"
-    icon: celebration
-    files:
-      - name: page
-        label: "初詣ページの設定"
-        file: "src/_data/shogatsu.json"
-        description: "初詣ページ・トップの案内・画面上部の赤い帯に表示されます。時間が決まったら「受付時間」に入れてください。"
-        fields:
-          - { name: published, label: "初詣ページ・トップの案内を表示する", widget: boolean, default: true }
-          - { name: show_until, label: "この日を過ぎたら案内を自動で隠す", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
-          - { name: notice_bar_text, label: "画面上部の赤い帯の文言", widget: string }
-          - { name: year_label, label: "年の表記（例：令和九年（2027年））", widget: string }
-          - { name: title, label: "ページの見出し", widget: string }
-          - { name: lead, label: "ひとこと", widget: text }
-          - { name: status_note, label: "準備中のお知らせ（空欄にすると非表示）", widget: text, required: false }
-          - { name: hours_placeholder, label: "時間が未定のときの表示", widget: string }
-          - name: days
-            label: "授与所の開設日"
-            label_singular: "開設日"
-            widget: list
-            summary: "{{fields.date}} {{fields.hours}}"
-            fields:
-              - { name: date, label: "日付", widget: datetime, date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
-              - { name: label, label: "呼び名（例：大晦日・元日）", widget: string, required: false }
-              - { name: hours, label: "受付時間（例：9:00〜16:00。未定なら空欄）", widget: string, required: false }
-              - { name: note, label: "備考", widget: string, required: false }
-          - { name: saitan_time, label: "歳旦祭の時間（未定なら空欄）", widget: string, required: false }
-          - { name: notes, label: "ご参拝にあたっての注意書き", widget: list, required: false }
-
-  # ---------------------------------------------------------
   - name: oshirase
     label: "お知らせ"
     icon: campaign
@@ -264,50 +233,13 @@ collections:
               - { name: train, label: "電車でのアクセス", widget: string }
               - { name: bus, label: "バスでのアクセス", widget: string }
               - { name: car, label: "車でのアクセス", widget: string }
-              - { name: parking, label: "駐車場", widget: string }
               - { name: map_embed_src, label: "Googleマップ埋め込みURL（分かる方のみ）", widget: string }
-          - name: google
-            label: "Google（ビジネスプロフィール・地図）"
-            widget: object
-            fields:
-              - { name: profile_url, label: "Googleマップの神社ページURL（「共有」でコピーしたもの）", widget: string, required: false }
-              - { name: review_url, label: "口コミ投稿用URL（ビジネスプロフィールの「口コミを依頼」でコピーしたもの）", widget: string, required: false }
-              - { name: maps_url, label: "地図を開くURL", widget: string }
-              - { name: directions_url, label: "経路案内URL", widget: string }
-              - { name: latitude, label: "緯度", widget: number, value_type: float }
-              - { name: longitude, label: "経度", widget: number, value_type: float }
           - name: sns
             label: "SNS"
             widget: object
             fields:
               - { name: instagram_url, label: "Instagram URL", widget: string, required: false }
               - { name: instagram_handle, label: "Instagram 表示名（例：@kuni_shrine）", widget: string, required: false }
-
-  # ---------------------------------------------------------
-  - name: shuhen
-    label: "周辺のみどころ"
-    icon: tour
-    files:
-      - name: list
-        label: "周辺のみどころ一覧"
-        file: "src/_data/shuhen.json"
-        description: "トップ・初詣・交通ページに表示されます。他者の写真・キャラクター・ロゴは使わず、文章と公式サイトへのリンクで紹介してください。"
-        fields:
-          - { name: note, label: "内部メモ（サイトには表示されません）", widget: string, required: false }
-          - name: items
-            label: "みどころ"
-            label_singular: "みどころ"
-            widget: list
-            summary: "{{fields.name}}"
-            fields:
-              - { name: name, label: "名称", widget: string }
-              - { name: area, label: "地域（例：北栄町）", widget: string, required: false }
-              - { name: body, label: "紹介文", widget: text }
-              - { name: url, label: "公式サイトURL", widget: string, required: false }
-              - { name: link_label, label: "リンクの文言", widget: string, required: false }
-              - { name: caution, label: "注記", widget: string, required: false }
-              - { name: order, label: "並び順（小さいほど先）", widget: number, default: 100, value_type: int }
-              - { name: published, label: "公開する", widget: boolean, default: true }
 
   # ---------------------------------------------------------
   - name: faq

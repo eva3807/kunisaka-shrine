@@ -13,31 +13,6 @@ media:
     extensions: [jpg, jpeg, png, gif, webp, svg]
 
 content:
-  - name: shogatsu
-    label: 初詣のご案内（正月特設）
-    type: file
-    path: src/_data/shogatsu.json
-    fields:
-      - { name: published, label: 初詣ページ・トップの案内を表示する, type: boolean, default: true }
-      - { name: show_until, label: この日を過ぎたら案内を自動で隠す, type: date }
-      - { name: notice_bar_text, label: 画面上部の赤い帯の文言, type: string }
-      - { name: year_label, label: 年の表記（例：令和九年（2027年））, type: string }
-      - { name: title, label: ページの見出し, type: string }
-      - { name: lead, label: ひとこと, type: text }
-      - { name: status_note, label: 準備中のお知らせ（空欄にすると非表示）, type: text, required: false }
-      - { name: hours_placeholder, label: 時間が未定のときの表示, type: string }
-      - name: days
-        label: 授与所の開設日
-        type: object
-        list: true
-        fields:
-          - { name: date, label: 日付, type: date }
-          - { name: label, label: 呼び名（例：大晦日・元日）, type: string, required: false }
-          - { name: hours, label: 受付時間（例：9:00〜16:00。未定なら空欄）, type: string, required: false }
-          - { name: note, label: 備考, type: string, required: false }
-      - { name: saitan_time, label: 歳旦祭の時間（未定なら空欄）, type: string, required: false }
-      - { name: notes, label: ご参拝にあたっての注意書き, type: string, list: true, required: false }
-
   - name: oshirase
     label: お知らせ
     type: file
@@ -172,26 +147,6 @@ content:
           - { name: credit_note, label: 注記（例：使用許可の記載）, type: string, required: false }
           - { name: published, label: 公開する, type: boolean, default: true }
 
-  - name: shuhen
-    label: 周辺のみどころ
-    type: file
-    path: src/_data/shuhen.json
-    fields:
-      - { name: note, label: 内部メモ（非表示）, type: string, required: false }
-      - name: items
-        label: みどころ
-        type: object
-        list: true
-        fields:
-          - { name: name, label: 名称, type: string }
-          - { name: area, label: 地域（例：北栄町）, type: string, required: false }
-          - { name: body, label: 紹介文（他者の画像・ロゴは使わず文章で）, type: text }
-          - { name: url, label: 公式サイトURL, type: string, required: false }
-          - { name: link_label, label: リンクの文言, type: string, required: false }
-          - { name: caution, label: 注記, type: string, required: false }
-          - { name: order, label: 並び順（小さいほど先）, type: number, default: 100 }
-          - { name: published, label: 公開する, type: boolean, default: true }
-
   - name: faq
     label: よくある質問
     type: file
@@ -230,18 +185,7 @@ content:
           - { name: train, label: 電車でのアクセス, type: string }
           - { name: bus, label: バスでのアクセス, type: string }
           - { name: car, label: 車でのアクセス, type: string }
-          - { name: parking, label: 駐車場, type: string }
           - { name: map_embed_src, label: Googleマップ埋め込みURL, type: string }
-      - name: google
-        label: Google（ビジネスプロフィール・地図）
-        type: object
-        fields:
-          - { name: profile_url, label: Googleマップの神社ページURL（「共有」でコピーしたもの）, type: string, required: false }
-          - { name: review_url, label: 口コミ投稿用URL（ビジネスプロフィールの「口コミを依頼」でコピーしたもの）, type: string, required: false }
-          - { name: maps_url, label: 地図を開くURL, type: string }
-          - { name: directions_url, label: 経路案内URL, type: string }
-          - { name: latitude, label: 緯度, type: number }
-          - { name: longitude, label: 経度, type: number }
       - name: sns
         label: SNS
         type: object

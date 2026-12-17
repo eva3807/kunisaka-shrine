@@ -10,7 +10,6 @@ const read = (name) =>
 export default function () {
   const gyoji = read("gyoji.json");
   const yotei = read("yotei.json");
-  const shogatsu = read("shogatsu.json");
   const events = [];
 
   // 毎年繰り返す行事（月が入力されているものだけカレンダーに載せる）
@@ -46,25 +45,6 @@ export default function () {
       place: y.place ?? "",
       category: y.category ?? "お知らせ",
     });
-  }
-
-  // 初詣（正月特設ページ）で公開している授与所の開設日
-  if (shogatsu.published) {
-    for (const d of shogatsu.days ?? []) {
-      const m = String(d.date ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/);
-      if (!m) continue;
-      events.push({
-        kind: "once",
-        year: Number(m[1]),
-        month: Number(m[2]),
-        day: Number(m[3]),
-        name: "初詣 授与所開設",
-        body: (d.note ? `${d.note}。` : "") + "初詣の授与所を開設します。",
-        time: d.hours || shogatsu.hours_placeholder || "",
-        place: "",
-        category: "正月",
-      });
-    }
   }
 
   return events;
