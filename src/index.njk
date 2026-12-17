@@ -13,9 +13,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#a52a2a">
-    <title>國坂神社 公式サイト | 鳥取県北栄町 延喜式内社</title>
-        <meta name="description" content="鳥取県北栄町に鎮座する延喜式内社・國坂神社の公式サイト。少彦名神を祀り、医薬・病気平癒・産業振興の御神徳があります。式内社として千年以上の歴史を持つ伯耆国四宮です。">
-    <meta name="keywords" content="國坂神社,国坂神社,くにさかじんじゃ,鳥取,北栄町,延喜式内社,式内社,少彦名神,神社,伯耆国,四宮,病気平癒,医薬,御朱印">
+    <title>國坂神社 公式サイト | 鳥取県北栄町 延喜式内社・初詣</title>
+        <meta name="description" content="鳥取県北栄町に鎮座する延喜式内社・國坂神社（くにさかじんじゃ）の公式サイト。少彦名神を祀り、医薬・病気平癒・産業振興の御神徳があります。初詣の授与所は12月31日（大晦日）から1月3日まで開設。参拝者専用駐車場あり。">
+    <meta name="keywords" content="國坂神社,国坂神社,くにさかじんじゃ,初詣,鳥取 初詣,北栄町 初詣,鳥取,北栄町,延喜式内社,式内社,少彦名神,神社,伯耆国,四宮,病気平癒,医薬,御朱印">
     <link rel="canonical" href="https://eva3807.github.io/kunisaka-shrine/">
     <meta name="google-site-verification" content="sFEv2Qx1y1N9sSZpBDVJxPcOf2Mx9Yv5W7dPXW-e8EU" />
         <meta name="msvalidate.01" content="7CF5AF82AC7357022D843F7EAB82D9FF" />
@@ -26,10 +26,73 @@
     <meta property="og:url" content="https://eva3807.github.io/kunisaka-shrine/">
     <meta property="og:site_name" content="國坂神社">
     <meta property="og:locale" content="ja_JP">
+    <meta property="og:image" content="{{ settings.hero.image }}">
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="國坂神社 公式サイト">
-    <meta name="twitter:description" content="鳥取県北映町 延喜式内社 少彦名神を祀る神社">
+    <meta name="twitter:description" content="鳥取県北栄町 延喜式内社 少彦名神を祀る神社">
+    <!-- 位置情報（地図・近くの検索向け） -->
+    <meta name="geo.region" content="JP-31">
+    <meta name="geo.placename" content="鳥取県東伯郡北栄町国坂">
+    <meta name="geo.position" content="35.49007597264879;133.82408337577938">
+    <meta name="ICBM" content="35.49007597264879, 133.82408337577938">
+    <!-- Google 向けの構造化データ（神社の所在地・初詣・歳旦祭） -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["PlaceOfWorship", "TouristAttraction"],
+          "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine",
+          "name": "國坂神社",
+          "alternateName": ["国坂神社", "くにさかじんじゃ"],
+          "description": "鳥取県北栄町に鎮座する延喜式内社。御祭神は少彦名神。",
+          "url": "https://eva3807.github.io/kunisaka-shrine/",
+          "telephone": "{{ settings.access.tel }}",
+          "image": "{{ settings.hero.image }}",
+          "address": { "@type": "PostalAddress", "postalCode": "689-2102", "addressRegion": "鳥取県", "addressLocality": "東伯郡北栄町", "streetAddress": "国坂1500", "addressCountry": "JP" },
+          "geo": { "@type": "GeoCoordinates", "latitude": 35.49007597264879, "longitude": 133.82408337577938 },
+          "publicAccess": true,
+          "isAccessibleForFree": true,
+          "amenityFeature": [{ "@type": "LocationFeatureSpecification", "name": "参拝者専用駐車場", "value": true }],
+          "sameAs": ["{{ settings.sns.instagram_url }}"]
+        },
+        {
+          "@type": "WebSite",
+          "name": "國坂神社 公式サイト",
+          "url": "https://eva3807.github.io/kunisaka-shrine/",
+          "inLanguage": "ja",
+          "publisher": { "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine" }
+        },
+        {
+          "@type": "Event",
+          "name": "國坂神社 初詣（令和九年）",
+          "description": "鳥取県北栄町の國坂神社で初詣の授与所を開設します。12月31日（大晦日）から1月3日まで。参拝者専用駐車場あり。",
+          "startDate": "2026-12-31",
+          "endDate": "2027-01-03",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "isAccessibleForFree": true,
+          "image": ["{{ settings.hero.image }}"],
+          "url": "https://eva3807.github.io/kunisaka-shrine/#news",
+          "location": { "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine" },
+          "organizer": { "@type": "Organization", "name": "國坂神社", "url": "https://eva3807.github.io/kunisaka-shrine/" }
+        },
+        {
+          "@type": "Event",
+          "name": "國坂神社 歳旦祭",
+          "description": "新年の幕開けを祝い、国家の安泰と崇敬者の幸福を祈願します。",
+          "startDate": "2027-01-01",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "image": ["{{ settings.hero.image }}"],
+          "url": "https://eva3807.github.io/kunisaka-shrine/#events",
+          "location": { "@id": "https://eva3807.github.io/kunisaka-shrine/#shrine" },
+          "organizer": { "@type": "Organization", "name": "國坂神社", "url": "https://eva3807.github.io/kunisaka-shrine/" }
+        }
+      ]
+    }
+    </script>
         <link rel="icon" type="image/svg+xml" href="favicon.svg" />    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
