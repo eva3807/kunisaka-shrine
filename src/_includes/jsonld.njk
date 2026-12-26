@@ -50,6 +50,7 @@
       "name": "國坂神社 {{ saitan.name }}",
       "description": "{{ saitan.body }}",
       "startDate": "{{ (p0.y + 1) if p0.m == 12 else p0.y }}-01-01",
+      "endDate": "{{ (p0.y + 1) if p0.m == 12 else p0.y }}-01-01",
       "eventStatus": "https://schema.org/EventScheduled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "image": ["{{ settings.hero.image }}"],
