@@ -2,37 +2,48 @@
   "note": "※以下は入力例です。内容を実際のものに直してから「公開する」をオンにしてください。",
   "items": [
     {
-      "name": "破魔矢",
+      "name": "お守り",
       "category": "正月限定",
-      "price": "",
+      "price": "600〜800円",
       "period_from": "",
       "period_to": "",
-      "description": "（入力例）内容を書き換えてから公開してください。",
+      "description": "",
       "image": "",
-      "published": false,
+      "published": true,
       "order": 1
     },
     {
-      "name": "御神札（神宮大麻）",
+      "name": "破魔矢",
       "category": "正月限定",
-      "price": "",
+      "price": "2,000〜2,500円",
       "period_from": "",
       "period_to": "",
-      "description": "（入力例）内容を書き換えてから公開してください。",
+      "description": "",
       "image": "",
-      "published": false,
+      "published": true,
       "order": 2
     },
     {
-      "name": "健康御守",
-      "category": "常時",
-      "price": "",
+      "name": "絵馬",
+      "category": "正月限定",
+      "price": "600円",
       "period_from": "",
       "period_to": "",
-      "description": "（入力例）内容を書き換えてから公開してください。",
+      "description": "",
       "image": "",
-      "published": false,
+      "published": true,
       "order": 3
+    },
+    {
+      "name": "御札",
+      "category": "正月限定",
+      "price": "1,000円",
+      "period_from": "",
+      "period_to": "",
+      "description": "",
+      "image": "",
+      "published": true,
+      "order": 4
     }
   ]
 }
