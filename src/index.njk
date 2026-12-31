@@ -225,6 +225,9 @@ footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 
         .news-date { color: var(--kin); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1rem; }
         .news-title { color: var(--shuiro); font-size: 1.2rem; font-weight: 700; margin: 5px 0 10px; }
         .news-badge { display: inline-block; background: var(--shuiro); color: #fff; font-size: 0.7rem; padding: 2px 10px; border-radius: 3px; margin-left: 10px; vertical-align: middle; }
+        .juyosho { max-width: 900px; margin: 0 auto 50px; }
+        .juyosho img { display: block; width: 100%; height: auto; border: 1px solid var(--kin); }
+        .juyosho figcaption { text-align: center; color: var(--kin); font-size: 0.95rem; margin-top: 12px; letter-spacing: 0.1rem; }
         .jyoyohin-img { height: 200px; background-size: cover; background-position: center; margin-bottom: 20px; background-color: #f0ede2; }
         .jyoyohin-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
         .tag { display: inline-block; font-size: 0.75rem; padding: 3px 12px; border-radius: 3px; background: var(--kin); color: #fff; }
@@ -601,6 +604,10 @@ footer { background: var(--sumiiro); color: var(--washiiro); padding: 100px 10% 
             <span>OFFERINGS</span>
             <h2>授与品のご案内</h2>
         </div>
+        <figure class="juyosho reveal">
+            <img src="{{ '/images/uploads/juyosho-2027.jpg' | asset }}" alt="初詣にあわせて設置した授与所のお守りの棚。奥に破魔矢や熊手が並んでいる" width="1477" height="1108" loading="lazy">
+            <figcaption>初詣にあわせて設置した授与所</figcaption>
+        </figure>
         <div class="grid reveal">
             {% set offerings = jyoyohin.items | visible %}
             {% if offerings.length == 0 %}
