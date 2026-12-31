@@ -82,7 +82,7 @@ eleventyComputed:
     <div class="grid reveal">
       {%- for item in list %}
       <div class="card"{% if item.period_to %} data-period-to="{{ item.period_to }}"{% endif %}>
-        {%- if item.image %}<div class="jyoyohin-img" role="img" aria-label="{{ item.name }}" style="background-image: url('{{ item.image | asset }}');"></div>{% else %}<div class="jyoyohin-img is-pending">写真 準備中</div>{% endif %}
+        {%- if item.image %}<div class="jyoyohin-img" role="img" aria-label="{{ item.name }}" style="background-image: url('{{ item.image | asset }}');"></div>{% endif %}
         <div class="jyoyohin-meta">{% if item.price %}<span class="price">初穂料 {{ item.price }}</span>{% endif %}</div>
         <h3>{{ item.name }}</h3>
         {%- if item.description %}<p>{{ item.description }}</p>{% endif %}
