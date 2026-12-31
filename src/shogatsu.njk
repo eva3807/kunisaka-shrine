@@ -76,6 +76,7 @@ eleventyComputed:
   </div>
   {%- if newyear.length or regular.length %}
   <p class="lead-center reveal">初穂料は授与所にてお納めください。数に限りのある授与品もございます。</p>
+  <p class="lead-center reveal"><a class="text-link" href="{{ '/' | asset }}#jyoyohin">設置した授与所の写真を見る →</a></p>
   {%- for list in [newyear, regular] %}{% if list.length %}
   <div class="offer-group">
     <h3 class="group-title">{{ "正月の授与品" if loop.first else "通年の授与品" }}</h3>
